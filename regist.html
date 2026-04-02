@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Management System - Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(to right, #f5deb3, #f8f9fa); }
+        .register-card { max-width: 600px; margin: auto; margin-top: 4%; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); background-color: white; }
+        .title { font-weight: bold; font-size: 22px; text-align: center; margin-bottom: 20px; }
+        .error { color: red; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="register-card">
+        <div class="title">Welcome to Expense Management System Registration</div>
+        <hr>
+        <form id="registerForm" action="RegisterServlet" method="post" onsubmit="return validateForm()">
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name">
+                <div id="nameError" class="error"></div>
+            </div>
+            <!-- DOB -->
+            <div class="mb-3">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" id="dob" name="dob">
+                <div id="dobError" class="error"></div>
+            </div>
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email">
+                <div id="emailError" class="error"></div>
+            </div>
+            <!-- Gender -->
+            <div class="mb-3">
+                <label class="form-label">Gender</label><br>
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female" class="ms-3"> Female
+                <div id="genderError" class="error"></div>
+            </div>
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" maxlength="10" name="phone">
+                <div id="phoneError" class="error"></div>
+            </div>
+            <!-- Marital Status -->
+            <div class="mb-3">
+                <label class="form-label">Marital Status</label>
+                <select class="form-select" id="marital" name="marital">
+                    <option value="">Select</option>
+                    <option>Married</option>
+                    <option>Unmarried</option>
+                </select>
+                <div id="maritalError" class="error"></div>
+            </div>
+            <!-- User ID -->
+            <div class="mb-3">
+                <label class="form-label">Create User ID</label>
+                <input type="text" class="form-control" id="userid" name="userid">
+                <div id="useridError" class="error"></div>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+                <label class="form-label">Create Password</label>
+                <input type="password" class="form-control" id="password" name="password">
+                <div id="passwordError" class="error"></div>
+            </div>
+            <div class="d-grid">
+<button type="submit" class="btn btn-success">Create Account</button>
+</div>
+        </form>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    let valid=true;
+    let name=document.getElementById("name").value.trim();
+    let dob=document.getElementById("dob").value;
+    let email=document.getElementById("email").value.trim();
+    let gender=document.querySelector('input[name="gender"]:checked');
+    let phone=document.getElementById("phone").value.trim();
+    let marital=document.getElementById("marital").value;
+    let userid=document.getElementById("userid").value.trim();
+    let password=document.getElementById("password").value.trim();
+    document.querySelectorAll(".error").forEach(e=>e.innerHTML="");
+
+    if(name===""){document.getElementById("nameError").innerHTML="Name is required."; valid=false;}
+    if(dob===""){document.getElementById("dobError").innerHTML="DOB is required."; valid=false;}
+    if(!email.match(/^[^ ]+@[^ ]+\.[a-z]{2,3}$/)){document.getElementById("emailError").innerHTML="Enter valid email."; valid=false;}
+    if(!gender){document.getElementById("genderError").innerHTML="Select gender."; valid=false;}
+    if(!/^\d{10}$/.test(phone)){document.getElementById("phoneError").innerHTML="Enter valid 10-digit phone."; valid=false;}
+    if(marital===""){document.getElementById("maritalError").innerHTML="Select marital status."; valid=false;}
+    if(userid.length<4){document.getElementById("useridError").innerHTML="User ID min 4 characters."; valid=false;}
+    if(!password.match(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/)){document.getElementById("passwordError").innerHTML="Password min 6 characters with letters and numbers."; valid=false;}
+    return valid;
+}
+</script>
+</html>

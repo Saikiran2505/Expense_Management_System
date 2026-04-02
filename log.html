@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Management System - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(to right, #f5deb3, #f8f9fa); }
+        .login-card { max-width: 400px; margin: auto; margin-top: 8%; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); background-color: white; }
+        .title { font-weight: bold; font-size: 28px; text-align: center; margin-bottom: 20px; }
+        .error { color: red; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="login-card">
+        <div class="title">Expense Management System</div>
+        <hr>
+        <form id="loginForm" action="LoginServlet" method="post" onsubmit="return validateForm()">
+            <div class="mb-3">
+                <label class="form-label">User ID</label>
+                <input type="text" class="form-control" id="user_id" name="user_id">
+                <div id="userError" class="error"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password">
+                <div id="passError" class="error"></div>
+            </div>
+            <div class="d-grid">
+                <!-- ✅ Submit button instead of link -->
+                <button type="submit" class="btn btn-primary">Login</button>
+            </div>
+        </form>
+        <p class="text-center mt-3">
+            Don't have an account? 
+            <a href="regist.html" class="btn btn-link">Register</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function validateForm() {
+    let userId = document.getElementById("user_id").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let valid = true;
+    document.getElementById("userError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    if(userId === "") { document.getElementById("userError").innerHTML = "User ID is required."; valid=false; }
+    if(password === "") { document.getElementById("passError").innerHTML = "Password is required."; valid=false; }
+    else if(password.length < 6){ document.getElementById("passError").innerHTML = "Password must be at least 6 characters."; valid=false; }
+    return valid;
+}
+</script>
+</body>
+</html>
